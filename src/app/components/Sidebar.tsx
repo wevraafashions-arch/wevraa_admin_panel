@@ -32,6 +32,7 @@ import {
   Percent,
   Layers,
   Images,
+  IndianRupee,
 } from 'lucide-react';
 
 interface NavItem {
@@ -78,6 +79,7 @@ const navItems: NavItem[] = [
       { id: 'status-management', label: 'Status Management', icon: ListChecks },
       { id: 'staffs', label: 'Staffs', icon: Briefcase },
       { id: 'measurements', label: 'Measurements', icon: Ruler },
+      { id: 'pricing', label: 'Pricing', icon: IndianRupee },
       { id: 'design-gallery', label: 'Design Gallery', icon: Image },
       { id: 'add-ons', label: 'Add-Ons', icon: Package },
       { id: 'reference-images', label: 'Add-Ons Gallery', icon: Images },

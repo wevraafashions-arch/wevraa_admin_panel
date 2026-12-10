@@ -26,6 +26,7 @@ import { TailorGalleryPage } from './components/pages/TailorGalleryPage';
 import { StatusManagementPage } from './components/pages/StatusManagementPage';
 import { StaffsPage } from './components/pages/StaffsPage';
 import { MeasurementsPage } from './components/pages/MeasurementsPage';
+import { PricingPage } from './components/pages/PricingPage';
 import { DesignGalleryPage } from './components/pages/DesignGalleryPage';
 import { AddOnsPage } from './components/pages/AddOnsPage';
 import { ReferenceImagesPage } from './components/pages/ReferenceImagesPage';
@@ -73,6 +74,7 @@ export default function App() {
                     <Route path="status-management" element={<StatusManagementPage />} />
                     <Route path="staffs" element={<StaffsPage />} />
                     <Route path="measurements" element={<MeasurementsPage />} />
+                    <Route path="pricing" element={<PricingPage />} />
                     <Route path="design-gallery" element={<DesignGalleryPage />} />
                     <Route path="add-ons" element={<AddOnsPage />} />
                     <Route path="reference-images" element={<ReferenceImagesPage />} />
