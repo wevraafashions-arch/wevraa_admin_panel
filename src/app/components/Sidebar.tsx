@@ -33,6 +33,7 @@ import {
   Layers,
   Images,
   IndianRupee,
+  PenTool,
 } from 'lucide-react';
 
 interface NavItem {
@@ -81,6 +82,7 @@ const navItems: NavItem[] = [
       { id: 'measurements', label: 'Measurements', icon: Ruler },
       { id: 'pricing', label: 'Pricing', icon: IndianRupee },
       { id: 'design-gallery', label: 'Design Gallery', icon: Image },
+      { id: 'design-sketch', label: 'Design sketch', icon: PenTool },
       { id: 'add-ons', label: 'Add-Ons', icon: Package },
       { id: 'reference-images', label: 'Add-Ons Gallery', icon: Images },
       { id: 'add-on-accessories', label: 'Add-On accessories', icon: Layers },
