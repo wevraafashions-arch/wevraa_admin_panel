@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Loader2, Pencil, Plus, RefreshCw, Search, Trash2, Upload } from 'lucide-react';
+import { ImageOff, Loader2, Pencil, Plus, RefreshCw, Search, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { sketchLibraryService } from '../../api/services/sketchLibraryService';
 import type { SketchCollection, SketchLibraryItem, SketchLibraryKind } from '../../api/types/sketchLibrary';
@@ -55,6 +55,29 @@ function reportError(e: unknown, fallback: string): { saved: boolean } {
   }
   toast.error(errorMessage(e, fallback));
   return { saved: false };
+}
+
+/** Thumbnail from item.url; shows a placeholder instead of a blank box if the file can't be loaded. */
+function SketchThumb({ item }: { item: SketchLibraryItem }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [item.url]);
+  if (failed || !item.url) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-gray-400 bg-gray-50 dark:bg-gray-700">
+        <ImageOff className="w-8 h-8" />
+        <span className="text-xs">Preview unavailable</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={item.url}
+      alt={item.name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-full h-full object-contain p-3"
+    />
+  );
 }
 
 function brushSummary(item: SketchLibraryItem): string[] {
@@ -342,12 +365,7 @@ function SketchLibraryPanel({ kind, description }: { kind: SketchLibraryKind; de
                         className="group bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 dark:border-gray-700 overflow-hidden"
                       >
                         <div className={`relative aspect-square ${checkerBg}`}>
-                          <img
-                            src={item.url}
-                            alt={item.name}
-                            loading="lazy"
-                            className="w-full h-full object-contain p-3"
-                          />
+                          <SketchThumb item={item} />
                           <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                             <button
                               type="button"

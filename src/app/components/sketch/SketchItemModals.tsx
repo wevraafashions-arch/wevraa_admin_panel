@@ -281,6 +281,17 @@ const checkerBg =
 
 export { checkerBg };
 
+/** Local preview of a picked file (object URL, revoked on unmount / change). */
+function LocalFilePreview({ file, className }: { file: File; className: string }) {
+  const url = useMemo(() => URL.createObjectURL(file), [file]);
+  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  return (
+    <div className={`shrink-0 rounded-md border border-gray-200 dark:border-gray-600 overflow-hidden ${checkerBg} ${className}`}>
+      <img src={url} alt={file.name} className="w-full h-full object-contain p-1" />
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Add items                                                           */
 /* ------------------------------------------------------------------ */
@@ -495,12 +506,19 @@ export function AddSketchItemsModal({ kind, collection, onClose, onSaved }: AddS
       </div>
 
       {entries.length > 0 && (
-        <ul className="space-y-2 max-h-64 overflow-y-auto">
+        <ul className="space-y-2 max-h-80 overflow-y-auto">
           {entries.map((e) => (
             <li
               key={e.key}
-              className="flex items-start gap-3 text-sm bg-gray-50 dark:bg-gray-700/50 rounded-lg px-3 py-2"
+              className="flex items-center gap-3 text-sm bg-gray-50 dark:bg-gray-700/50 rounded-lg px-3 py-2"
             >
+              {e.drawing ? (
+                <LocalFilePreview file={e.drawing} className={single ? 'w-24 h-24' : 'w-14 h-14'} />
+              ) : (
+                <div className="w-14 h-14 shrink-0 rounded-md border border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center">
+                  <FileJson className="w-5 h-5 text-gray-400" />
+                </div>
+              )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="truncate font-medium text-gray-800 dark:text-gray-200">
@@ -525,7 +543,7 @@ export function AddSketchItemsModal({ kind, collection, onClose, onSaved }: AddS
                   </p>
                 )}
               </div>
-              <div className="shrink-0 flex items-center gap-1 pt-0.5">
+              <div className="shrink-0 flex items-center gap-1">
                 {e.status === 'uploading' && <Loader2 className="w-4 h-4 animate-spin text-blue-600" />}
                 {e.status === 'done' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
                 {e.status === 'error' && <AlertCircle className="w-4 h-4 text-red-600" />}
